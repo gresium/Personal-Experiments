@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fibro Tracker</title>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#6b7385;--line:#e3e6ec;
+  --accent:#4f46e5;--accent-text:#fff;--good:#2e9e5b;--warn:#d9a21b;--bad:#d64545;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14161c;--card:#1d2029;--text:#eceef3;--muted:#98a0b3;--line:#2c303c;--accent:#8b85ff;--accent-text:#14161c}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.35rem;margin:6px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{font-size:1rem;margin:0 0 10px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+input[type=date],input[type=number],select,textarea{
+  width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px}
+.row>*{flex:1;min-width:0}
+.datebar{display:flex;gap:8px;align-items:center}
+.datebar input{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);
+  padding:9px 14px;border-radius:9px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.slider{display:flex;align-items:center;gap:10px}
+.slider input{flex:1;accent-color:var(--accent)}
+.slider output{min-width:1.6em;text-align:right;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.25rem}
+.stat span{color:var(--muted);font-size:.8rem}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:6px}
+.bar{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
+.bar.empty{background:var(--line);opacity:1;height:2px!important}
+.bar.flare{background:var(--bad)}
+.barlabels{display:flex;gap:4px;font-size:.62rem;color:var(--muted);margin-top:3px}
+.barlabels span{flex:1;text-align:center;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem}
+tr.click{cursor:pointer}
+tr.click:hover{background:var(--bg)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.75rem;background:var(--bg)}
+.pill.Mild{background:#f6e7b4;color:#5b4500}
+.pill.Strong{background:#f5c3c3;color:#6e1515}
+.pill.Missed{background:#f5c3c3;color:#6e1515}
+.pill.None,.pill.Went{background:#cdebd8;color:#12442a}
+.note{color:var(--muted);font-size:.82rem}
+.status{font-size:.85rem;color:var(--good);min-height:1.2em;margin-top:8px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fibro Tracker</h1>
+  <p class="sub">One minute a day. Your data stays in this browser on this device.</p>
+
+  <div class="card">
+    <h2>Today's entry</h2>
+    <div class="datebar">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <input type="date" id="date">
+      <button id="next" aria-label="Next day">›</button>
+    </div>
+
+    <label for="pain">Pain</label>
+    <div class="slider"><input type="range" id="pain" min="0" max="10" step="1" value="0"><output id="painO">0</output></div>
+    <label for="fatigue">Fatigue</label>
+    <div class="slider"><input type="range" id="fatigue" min="0" max="10" step="1" value="0"><output id="fatigueO">0</output></div>
+    <label for="stress">Stress</label>
+    <div class="slider"><input type="range" id="stress" min="0" max="10" step="1" value="0"><output id="stressO">0</output></div>
+
+    <div class="row">
+      <div><label for="sleep">Sleep (hours)</label><input type="number" id="sleep" min="0" max="24" step="0.5" placeholder="e.g. 6.5"></div>
+      <div><label for="activity">Activity</label>
+        <select id="activity"><option value="">–</option><option>Rest</option><option>Light</option><option>Normal</option><option>Heavy</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="flare">Flare</label>
+        <select id="flare"><option value="">–</option><option>None</option><option>Mild</option><option>Strong</option></select></div>
+      <div><label for="school">School</label>
+        <select id="school"><option value="">–</option><option>Went</option><option>Went, unwell</option><option>Missed</option><option>No school</option></select></div>
+    </div>
+    <label for="notes">Notes (what you did, possible triggers)</label>
+    <textarea id="notes"></textarea>
+
+    <div class="actions">
+      <button class="primary" id="save">Save entry</button>
+      <button class="danger" id="del">Delete this day</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Overview</h2>
+    <div class="stats" id="stats"></div>
+    <p class="note" id="insight" style="margin:10px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>Pain, last 14 days</h2>
+    <div class="bars" id="bars"></div>
+    <div class="barlabels" id="barlabels"></div>
+    <p class="note" style="margin:8px 0 0">Red bars are flare days.</p>
+  </div>
+
+  <div class="card">
+    <h2>History</h2>
+    <div class="scroll"><table id="hist"></table></div>
+    <p class="note" id="empty">No entries yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Backup</h2>
+    <p class="note" style="margin-top:0">Browser data can be lost if you clear site data or move the file. Export now and then.</p>
+    <div class="actions">
+      <button id="csv">Export CSV</button>
+      <button id="json">Backup (JSON)</button>
+      <button id="restore">Restore backup</button>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='fibroTracker.v1';
+  var mem={entries:{}};
+  var data=load();
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){var d=JSON.parse(raw); if(d&&d.entries) return d;}
+    }catch(e){}
+    return mem;
+  }
+  function persist(){
+    mem=data;
+    try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch(e){return false;}
+  }
+
+  function $(id){return document.getElementById(id);}
+  function pad(n){return (n<10?'0':'')+n;}
+  function fmt(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return fmt(d);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function pretty(s){
+    var d=parse(s);
+    return d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  }
+  function avg(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
+  function one(v){return v==null?'–':(Math.round(v*10)/10).toString();}
+
+  var today=fmt(new Date());
+  var current=today;
+
+  ['pain','fatigue','stress'].forEach(function(id){
+    $(id).addEventListener('input',function(){$(id+'O').textContent=$(id).value;});
+  });
+
+  function showEntry(){
+    $('date').value=current;
+    var e=data.entries[current]||{};
+    ['pain','fatigue','stress'].forEach(function(k){
+      var v=e[k]!=null?e[k]:0; $(k).value=v; $(k+'O').textContent=v;
+    });
+    $('sleep').value=e.sleep!=null?e.sleep:'';
+    $('activity').value=e.activity||'';
+    $('flare').value=e.flare||'';
+    $('school').value=e.school||'';
+    $('notes').value=e.notes||'';
+    $('del').disabled=!data.entries[current];
+    $('status').textContent='';
+  }
+
+  function collect(){
+    var sl=$('sleep').value;
+    return {
+      pain:+$('pain').value,
+      fatigue:+$('fatigue').value,
+      stress:+$('stress').value,
+      sleep:sl===''?null:Math.max(0,Math.min(24,+sl)),
+      activity:$('activity').value,
+      flare:$('flare').value,
+      school:$('school').value,
+      notes:$('notes').value.trim()
+    };
+  }
+
+  $('save').addEventListener('click',function(){
+    data.entries[current]=collect();
+    var ok=persist();
+    $('status').textContent=ok?'Saved.':'Could not save to this browser. Use Backup (JSON) to keep your data.';
+    $('status').style.color=ok?'':'var(--bad)';
+    $('del').disabled=false;
+    render();
+  });
+  $('del').addEventListener('click',function(){
+    if(!data.entries[current])return;
+    if(!confirm('Delete the entry for '+current+'?'))return;
+    delete data.entries[current];
+    persist(); showEntry(); render();
+  });
+  $('date').addEventListener('change',function(){
+    if($('date').value){current=$('date').value;showEntry();}
+  });
+  $('prev').addEventListener('click',function(){current=addDays(current,-1);showEntry();});
+  $('next').addEventListener('click',function(){current=addDays(current,1);showEntry();});
+
+  function keys(){return Object.keys(data.entries).sort();}
+
+  function renderStats(){
+    var ks=keys(),E=ks.map(function(k){return data.entries[k];});
+    function nums(f){return E.map(function(e){return e[f];}).filter(function(v){return v!=null&&v!==''&&!isNaN(v);});}
+    var flare=E.filter(function(e){return e.flare==='Mild'||e.flare==='Strong';}).length;
+    var strong=E.filter(function(e){return e.flare==='Strong';}).length;
+    var missed=E.filter(function(e){return e.school==='Missed';}).length;
+    var unwell=E.filter(function(e){return e.school==='Went, unwell';}).length;
+    var items=[
+      [ks.length,'Days logged'],
+      [one(avg(nums('pain'))),'Avg pain'],
+      [one(avg(nums('fatigue'))),'Avg fatigue'],
+      [one(avg(nums('sleep'))),'Avg sleep (h)'],
+      [one(avg(nums('stress'))),'Avg stress'],
+      [flare,'Flare days'],
+      [strong,'Strong flares'],
+      [missed,'School days missed'],
+      [unwell,'Went while unwell']
+    ];
+    $('stats').innerHTML=items.map(function(i){return '<div class="stat"><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span></div>';}).join('');
+
+    var low=[],ok=[];
+    E.forEach(function(e){
+      if(e.sleep==null||e.pain==null)return;
+      (e.sleep<6?low:ok).push(e.pain);
+    });
+    var t='';
+    if(low.length>=3&&ok.length>=3){
+      t='Average pain on days with under 6 h sleep: '+one(avg(low))+' ('+low.length+' days), with 6 h or more: '+one(avg(ok))+' ('+ok.length+' days). A rough pattern, not a diagnosis.';
+    }else{
+      t='Once you have at least 3 days with under 6 h sleep and 3 days with more, a sleep and pain comparison shows up here.';
+    }
+    $('insight').textContent=t;
+  }
+
+  function renderBars(){
+    var b=$('bars'),l=$('barlabels'),h='',lab='';
+    for(var i=13;i>=0;i--){
+      var d=addDays(today,-i),e=data.entries[d];
+      if(e&&e.pain!=null){
+        var cls='bar'+((e.flare==='Mild'||e.flare==='Strong')?' flare':'');
+        h+='<div class="'+cls+'" style="height:'+Math.max(2,e.pain*9)+'px" title="'+esc(d)+': pain '+e.pain+'"></div>';
+      }else{
+        h+='<div class="bar empty" title="'+esc(d)+': no entry"></div>';
+      }
+      lab+='<span>'+parse(d).getDate()+'</span>';
+    }
+    b.innerHTML=h;l.innerHTML=lab;
+  }
+
+  function renderHist(){
+    var ks=keys().reverse(),t=$('hist');
+    $('empty').style.display=ks.length?'none':'block';
+    if(!ks.length){t.innerHTML='';return;}
+    var h='<tr><th>Date</th><th>Pain</th><th>Fat.</th><th>Sleep</th><th>Flare</th><th>School</th><th>Notes</th></tr>';
+    ks.forEach(function(k){
+      var e=data.entries[k];
+      h+='<tr class="click" data-d="'+esc(k)+'"><td>'+esc(pretty(k))+'</td><td>'+esc(e.pain)+'</td><td>'+esc(e.fatigue)+'</td><td>'+esc(e.sleep==null?'':e.sleep)+'</td><td>'+
+        (e.flare?'<span class="pill '+esc(e.flare)+'">'+esc(e.flare)+'</span>':'')+'</td><td>'+
+        (e.school?'<span class="pill '+esc(e.school.split(',')[0])+'">'+esc(e.school)+'</span>':'')+'</td><td>'+esc(e.notes)+'</td></tr>';
+    });
+    t.innerHTML=h;
+    Array.prototype.forEach.call(t.querySelectorAll('tr.click'),function(r){
+      r.addEventListener('click',function(){current=r.getAttribute('data-d');showEntry();window.scrollTo({top:0,behavior:'smooth'});});
+    });
+  }
+
+  function render(){renderStats();renderBars();renderHist();}
+
+  function download(name,text,type){
+    var blob=new Blob([text],{type:type});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  }
+  function csvCell(v){
+    var s=String(v==null?'':v);
+    if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  }
+  $('csv').addEventListener('click',function(){
+    var rows=[['Date','Pain','Fatigue','Sleep (hours)','Stress','Activity','Flare','School','Notes']];
+    keys().forEach(function(k){
+      var e=data.entries[k];
+      rows.push([k,e.pain,e.fatigue,e.sleep,e.stress,e.activity,e.flare,e.school,e.notes]);
+    });
+    download('fibro-tracker.csv',rows.map(function(r){return r.map(csvCell).join(',');}).join('\n'),'text/csv');
+  });
+  $('json').addEventListener('click',function(){
+    download('fibro-tracker-backup.json',JSON.stringify(data,null,2),'application/json');
+  });
+  $('restore').addEventListener('click',function(){$('file').click();});
+  $('file').addEventListener('change',function(){
+    var f=$('file').files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var d=JSON.parse(r.result);
+        if(!d||typeof d.entries!=='object')throw new Error('bad');
+        if(!confirm('Replace the data in this browser with the backup?'))return;
+        data={entries:d.entries};persist();showEntry();render();
+        $('status').textContent='Backup restored.';
+      }catch(e){alert('That file is not a valid backup.');}
+      $('file').value='';
+    };
+    r.readAsText(f);
+  });
+
+  showEntry();render();
+})();
+</script>
+</body>
+</html>
