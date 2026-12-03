@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotional Availability Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, personal, direct, research-grounded
+   IDEA a door: how far you let people in; a questionnaire built like a research scale
+   PICTURE a door in its frame that swings open as your score rises, grey light spilling out
+   COLOUR pure black in every theme, greys and white; the score is the only colour
+   TYPE Fraunces 700 display + Figtree text
+   LAYOUT laptop: band with title and score left, door right; questions column + sticky area meter; references band. phone: title, door, score, slim sticky bar, questions */
+:root{color-scheme:dark;--bg:#000;--ink:#e6e6e6;--mut:#8a8a8a;--band:#000;--deep:#141414;--edge:#262626;--soft:#0b0b0b;--line:#1f1f1f;--acc:#e6e6e6;--onacc:#000;--glow:#5a5a5a;--score:#e8457a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:var(--ink);padding-bottom:0;border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"head door" "res door";column-gap:clamp(20px,4vw,56px);align-items:end}
+.head{grid-area:head;align-self:start}
+.res{grid-area:res;padding-bottom:clamp(28px,4vw,56px)}
+.door{grid-area:door;position:relative;height:clamp(260px,34vw,380px)}
+.door svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font:700 clamp(34px,5vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:36em;margin:0 0 24px;font-size:17px;color:#a0a0a0}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font:700 clamp(64px,10vw,104px)/.9 Fraunces,Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--score)}
+.of{font-size:22px;font-weight:600;color:var(--mut);white-space:nowrap}
+.verdict{font-weight:700;font-size:24px;line-height:1.2;margin:14px 0 4px}
+.sub{color:#a0a0a0;margin:0;max-width:32em}
+.mbar{display:none}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,64px);align-items:start}
+.ask{font-weight:600;margin:0 0 28px;color:var(--mut)}
+.ask b{color:var(--ink)}
+.sec{margin-bottom:44px}
+.sec h2{font:700 28px/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 4px}
+.hint{margin:0 0 4px}
+.basis{color:var(--mut);font-size:14px;margin:0 0 14px}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q .t{font-size:17px;margin:0 0 10px}
+.q.on .t{color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:580px;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label{min-height:44px;padding:0 4px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);user-select:none}
+.seg label:hover{color:var(--ink);background:var(--soft)}
+.seg input:checked+label{background:var(--acc);color:var(--onacc)}
+.seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.side{position:sticky;top:20px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:24px}
+.side h3{font:700 22px/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+.prog{color:var(--mut);margin:0 0 18px;font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin-bottom:14px;font-size:15px}
+.row a{text-decoration:none;font-weight:600}
+.row a:hover{text-decoration:underline}
+.row .v{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:8px;transition:width .4s}
+.row.weak a::after{content:" (weakest)";color:var(--mut);font-weight:400}
+.keys{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:15px;list-style:none}
+.keys li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.keys b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.notes{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.notes h4{margin:0 0 6px;font-size:17px}
+.notes p{margin:0 0 10px;font-size:15px}
+.flag{background:var(--bg);border-left:3px solid var(--acc);padding:10px 12px;border-radius:0 10px 10px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;border:1.5px solid var(--acc);background:transparent;color:var(--acc)}
+button.pri{background:var(--acc);color:var(--onacc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.small{font-size:13px;color:var(--mut);margin:12px 0 0}
+.refs{border-top:1px solid var(--line)}
+.refs .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.refs h2{font:700 28px/1.1 Fraunces,Georgia,serif;margin:0 0 12px}
+.refs p{margin:0 0 12px;color:#b0b0b0;max-width:36em}
+.refs ol{margin:0;padding-left:1.2em;columns:2 320px;column-gap:40px;font-size:15px;color:#b0b0b0}
+.refs li{break-inside:avoid;margin:0 0 12px}
+.refs i{color:var(--ink);font-style:italic}
+.real{border-bottom:1px solid var(--line)}
+.real .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.real h2{font:700 clamp(30px,3.6vw,42px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.real .lead2{margin:0 0 18px;color:#b0b0b0;max-width:34em}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:600;text-decoration:none;margin:4px 8px 4px 0;border:1.5px solid var(--acc)}
+.go.ghost{background:transparent;color:var(--acc)}
+.go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.inputs label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.inputs input{width:100%;font:600 20px Figtree,sans-serif;padding:8px 12px;min-height:50px;background:var(--soft);color:var(--ink);border:1.5px solid #333;border-radius:10px;font-variant-numeric:tabular-nums}
+.inputs input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.err{color:var(--score);font-size:14px;min-height:1.3em;margin:0}
+.read{display:grid;gap:12px;margin-top:14px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .k{font-size:14px;color:var(--mut);margin:0}
+.card .n{font:700 36px/1.05 Fraunces,Georgia,serif;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.card p{margin:0}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:14px Figtree,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.part{font:700 clamp(28px,3.4vw,38px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+@media(max-width:899px){.real .in{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.refs .in{grid-template-columns:minmax(0,1fr)}.mbar{display:flex;position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--line);color:var(--ink);padding:10px max(5vw,16px);justify-content:space-between;gap:12px;font-weight:600;font-size:15px}.mbar span{white-space:nowrap}}
+@media(max-width:600px){.top .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "door" "res"}.door{height:230px}.res{padding-top:8px}}
+@media(max-width:420px){.seg label{font-size:13px;padding:0 1px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="in">
+    <div class="head">
+      <h1>Am I emotionally available?</h1>
+      <p class="lede">Two ways to check. <a href="#real">The real test</a>: the validated ECR-R attachment questionnaire, compared with 17,000+ people. The quick check: 30 statements written from the research, scored right here.</p>
+    </div>
+    <div class="door" aria-hidden="true">
+      <svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient>
+        </defs>
+        <rect x="0" y="270" width="240" height="30" fill="#000" fill-opacity=".35"/>
+        <rect x="60" y="20" width="120" height="250" fill="url(#gl)"/>
+        <polygon points="60,270 180,270 162,232 78,232" fill="#1a1a1a" fill-opacity=".7"/>
+        <rect x="104" y="70" width="32" height="44" rx="3" fill="#fff" fill-opacity=".25"/>
+        <path d="M54 272V14h132v258" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="8"/>
+        <polygon points="70,278 170,278 178,292 62,292" fill="#000" fill-opacity=".3"/>
+        <g id="dp"></g>
+      </svg>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="score"><span class="big" id="big">0</span><span class="of">/ 100</span></div>
+      <p class="verdict" id="verdict">Not started</p>
+      <p class="sub" id="sub">The door opens as your score rises. Your verdict shows once all 30 are done.</p>
+    </div>
+  </div>
+</header>
+<section class="band real" id="real">
+  <div class="in">
+    <div>
+      <h2>The real test</h2>
+      <p class="lead2">Researchers measure this with the ECR-R, a validated 36-question attachment test. Its avoidance score (how uncomfortable you are with closeness and depending on people) is the closest thing science has to "emotional availability". Take it, then put your two scores here.</p>
+      <a class="go" href="https://psytests.org/ipl/ecrren.html" target="_blank" rel="noopener">Take the ECR-R, free</a>
+      <a class="go ghost" href="https://labs.psychology.illinois.edu/~rcfraley/measures/ecrr.htm" target="_blank" rel="noopener">About the test</a>
+      <form class="inputs" id="ecr" novalidate>
+        <div><label for="av">Avoidance (1 – 7)</label><input id="av" type="number" inputmode="decimal" min="1" max="7" step="0.01" placeholder="3.40"></div>
+        <div><label for="ax">Anxiety (1 – 7)</label><input id="ax" type="number" inputmode="decimal" min="1" max="7" step="0.01" placeholder="3.80"></div>
+      </form>
+      <p class="err" id="err"></p>
+      <p class="small">Use the average for each scale. If your result shows a total instead, divide it by 18. Comparison group: Fraley's online sample of 17,000+ people (73% women, average age 27), collected in the early 2000s; he says to take these norms with a grain of salt.</p>
+      <div class="read" id="read"></div>
+    </div>
+    <div class="fig"><svg id="plot" role="img" aria-label="Your ECR-R scores compared with the average"></svg></div>
+  </div>
+</section>
+<div class="mbar"><span id="mScore">Score 0 / 100</span><span id="mDone">0 of 30 answered</span></div>
+<main class="band">
+  <div class="wrap">
+    <div>
+      <h2 class="part">The quick check</h2>
+      <p class="ask">Not validated, written from the research listed at the bottom. For each statement: <b>how often is this true for you?</b></p>
+      <div id="qs"></div>
+    </div>
+    <aside class="side">
+      <h3>By area</h3>
+      <p class="prog" id="prog">0 of 30 answered</p>
+      <div id="rows"></div>
+      <ul class="keys">
+        <li><span>Available</span><b>75 – 100</b></li>
+        <li><span>Partly available</span><b>50 – 74</b></li>
+        <li><span>Not available right now</span><b>under 50</b></li>
+      </ul>
+      <div class="notes">
+        <h4>Capacity or pattern?</h4>
+        <div id="flags"></div>
+        <p><b>Capacity</b> is your current state: stress, an unfinished ex, wanting someone just to not be alone. The "Room right now" area measures it. It shifts when your life shifts.</p>
+        <p><b>Pattern</b> is how you usually handle feelings and closeness. The first five areas measure it. Research shows these patterns are fairly stable, but they do change with experience and work.</p>
+      </div>
+      <div class="btns">
+        <button class="pri" id="copy" type="button">Copy result</button>
+        <button id="reset" type="button">Start over</button>
+      </div>
+      <p class="small">Never = 0, Always = 4. About half the statements are reverse-scored, like real questionnaires, so agreeing with everything doesn't push your score up. Answers stay in this browser.</p>
+    </aside>
+  </div>
+</main>
+<section class="band refs">
+  <div class="in">
+    <div>
+      <h2>The research behind it</h2>
+      <p>The statements are written new, based on what these measures and studies look at. They are not copied from them. That means this is not a validated test with norms, and the cutoffs are the scale's midpoints, not population averages.</p>
+      <p>It also leaves out attachment anxiety (fear of being left), which research treats as a separate dimension. You can score as available and still worry a lot about losing people.</p>
+    </div>
+    <ol>
+      <li>Bagby, Parker &amp; Taylor (1994). <i>The twenty-item Toronto Alexithymia Scale.</i> Journal of Psychosomatic Research.</li>
+      <li>Gratz &amp; Roemer (2004). <i>Difficulties in Emotion Regulation Scale (DERS).</i> Journal of Psychopathology and Behavioral Assessment.</li>
+      <li>Gross &amp; John (2003). <i>Individual differences in two emotion regulation processes.</i> Journal of Personality and Social Psychology.</li>
+      <li>Butler, Egloff, Wilhelm, Smith, Erickson &amp; Gross (2003). <i>The social consequences of expressive suppression.</i> Emotion.</li>
+      <li>Fraley, Waller &amp; Brennan (2000). <i>An item response theory analysis of self-report measures of adult attachment (ECR-R).</i> Journal of Personality and Social Psychology.</li>
+      <li>Fraley. <i>Information on the ECR-R Adult Attachment Questionnaire</i> (norms used in "The real test"). University of Illinois.</li>
+      <li>Mikulincer &amp; Shaver (2016). <i>Attachment in Adulthood: Structure, Dynamics, and Change</i> (2nd ed.). Guilford Press.</li>
+      <li>Descutner &amp; Thelen (1991). <i>Development and validation of a Fear-of-Intimacy Scale.</i> Psychological Assessment.</li>
+      <li>Collins &amp; Miller (1994). <i>Self-disclosure and liking: A meta-analytic review.</i> Psychological Bulletin.</li>
+      <li>Gottman (1994). <i>What Predicts Divorce?</i> Lawrence Erlbaum.</li>
+      <li>Driver &amp; Gottman (2004). <i>Daily marital interactions and positive affect during marital conflict among newlywed couples.</i> Family Process.</li>
+      <li>Reis &amp; Shaver (1988). <i>Intimacy as an interpersonal process.</i> Handbook of Personal Relationships.</li>
+      <li>Reis, Clark &amp; Holmes (2004). <i>Perceived partner responsiveness as an organizing construct.</i> Handbook of Closeness and Intimacy.</li>
+      <li>Neff &amp; Karney (2009). <i>Stress and reactivity to daily relationship experiences.</i> Journal of Personality and Social Psychology.</li>
+      <li>Spielmann, Joel, MacDonald &amp; Kogan (2013). <i>Ex appeal: Current relationship quality and emotional attachment to ex-partners.</i> Social Psychological and Personality Science.</li>
+      <li>Spielmann et al. (2013). <i>Settling for less out of fear of being single.</i> Journal of Personality and Social Psychology.</li>
+      <li>Brumbaugh &amp; Fraley (2007). <i>Transference of attachment patterns: How important relationships influence feelings toward novel people.</i> Personal Relationships.</li>
+      <li>Brumbaugh &amp; Fraley (2015). <i>Too fast, too soon? An empirical investigation into rebound relationships.</i> Journal of Social and Personal Relationships.</li>
+    </ol>
+  </div>
+</section>
+<script>
+{
+const S=[
+ {t:"Noticing your feelings",h:"Can you tell what you feel?",b:"Based on alexithymia research (Toronto Alexithymia Scale): trouble identifying feelings, trouble describing them, and focusing on events instead of inner experience.",q:[
+  ["I can tell what emotion I'm feeling while it's happening.",0],
+  ["I feel something strong in my body but can't tell what emotion it is.",1],
+  ["When someone asks how I feel, I struggle to find the words.",1],
+  ["I can tell the difference between being sad, angry, hurt and scared.",0],
+  ["I'd rather talk about what happened than about how I felt.",1]]},
+ {t:"Showing your feelings",h:"Do people get to see them?",b:"Based on expressive suppression (Gross & John 2003; Butler et al. 2003, where hiding emotions lowered rapport with the other person) and emotional non-acceptance and avoidance (DERS).",q:[
+  ["I hide my feelings so people can't see them.",1],
+  ["I let people close to me see when I'm upset.",0],
+  ["When I feel something painful, I push it away or distract myself fast.",1],
+  ["I feel weak or ashamed for having strong feelings.",1],
+  ["I can tell someone “that hurt me” to their face.",0]]},
+ {t:"Closeness and depending",h:"What happens when someone gets near.",b:"Based on attachment avoidance (ECR-R: discomfort with closeness and with depending on others), fear of intimacy, and self-disclosure research.",q:[
+  ["I feel uncomfortable when someone wants to get very close to me.",1],
+  ["I tell people close to me personal things about myself.",0],
+  ["I find it hard to depend on other people.",1],
+  ["I turn to people close to me when I'm struggling.",0],
+  ["When things get serious, I pull back or find reasons to leave.",1]]},
+ {t:"Conflict and repair",h:"What you do when it gets hard.",b:"Based on Gottman's observational research: criticism, defensiveness and stonewalling predict breakups, and repair attempts protect relationships.",q:[
+  ["In an argument, I shut down, go silent or walk away.",1],
+  ["When someone criticizes me, I defend myself instead of listening.",1],
+  ["I can bring up a problem without attacking the other person.",0],
+  ["After a fight, I make an effort to repair things.",0],
+  ["I can admit my part and apologize.",0]]},
+ {t:"Responding to others",h:"What the other person gets from you.",b:"Based on responsiveness research (feeling understood, accepted and cared for) and Gottman's work on “turning toward” small bids for connection.",q:[
+  ["When someone shares something with me, I give them my full attention.",0],
+  ["I try to understand how the other person feels, not just what happened.",0],
+  ["People can show me their messy side and still feel accepted.",0],
+  ["I miss or ignore small attempts to connect, like a message, a look or a question.",1],
+  ["I show care in ways the other person can actually feel.",0]]},
+ {t:"Room right now",h:"Is there space in your life at the moment?",b:"Based on stress spillover (Neff & Karney 2009), lingering attachment to ex-partners (Spielmann et al. 2013), fear of being single (Spielmann et al. 2013) and transference of feelings from past partners (Brumbaugh & Fraley 2007).",q:[
+  ["Stress from work, school or life leaves me with no energy for anyone else.",1],
+  ["I have the time and headspace for someone else's feelings right now.",0],
+  ["I still have strong feelings for an ex or someone from my past.",1],
+  ["I want a relationship mainly so I won't be alone.",1],
+  ["I react to new people based on what someone from my past did.",1]]}
+];
+const O=["Never","Rarely","Sometimes","Often","Always"];
+const N=30,KEY="ea-check-v2";
+const $=id=>document.getElementById(id);
+let A=[];
+try{const r=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(r))A=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const R=[];S.forEach(s=>s.q.forEach(q=>R.push(q[1])));
+const pts=i=>R[i]?4-A[i]:A[i];
+let k=0;
+$("qs").innerHTML=S.map((s,si)=>`<section class="sec" id="area-${si+1}"><h2>${s.t}</h2><p class="hint">${s.h}</p><p class="basis">${s.b}</p>${s.q.map(q=>{const i=k++;return `<div class="q" id="row${i}"><p class="t" id="q${i}t">${q[0]}</p><div class="seg" role="radiogroup" aria-labelledby="q${i}t">${O.map((l,v)=>`<input type="radio" name="q${i}" id="q${i}-${v}" value="${v}"${A[i]===v?" checked":""}><label for="q${i}-${v}">${l}</label>`).join("")}</div></div>`}).join("")}</section>`).join("");
+$("rows").innerHTML=S.map((s,si)=>`<div class="row" id="r${si}"><a href="#area-${si+1}">${s.t}</a><span class="v" id="v${si}">–</span><div class="bar"><i id="b${si}"></i></div></div>`).join("");
+
+const dp=$("dp");
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=0,raf=0;
+function door(o){
+  const a=o*1.25,c=Math.cos(a),s=Math.sin(a);
+  const X=60,W=120,T=20,B=270;
+  const rx=X+W*c,ty=T-16*s,by=B+12*s;
+  const P=(u,v)=>{const x=X+u*(rx-X),y1=T+u*(ty-T),y2=B+u*(by-B);return x.toFixed(1)+","+(y1+v*(y2-y1)).toFixed(1)};
+  const quad=(u1,v1,u2,v2)=>[P(u1,v1),P(u2,v1),P(u2,v2),P(u1,v2)].join(" ");
+  const kn=P(.86,.53).split(",");
+  dp.innerHTML=
+   `<polygon points="60,270 180,270 236,300 4,300" style="fill:var(--glow)" fill-opacity="${(o*.55).toFixed(2)}"/>`+
+   `<polygon points="${P(1,0)} ${P(1,1)} ${(rx+7*s).toFixed(1)},${by.toFixed(1)} ${(rx+7*s).toFixed(1)},${ty.toFixed(1)}" style="fill:var(--edge)"/>`+
+   `<polygon points="${quad(0,0,1,1)}" style="fill:var(--deep)"/>`+
+   `<polygon points="${quad(.16,.07,.84,.44)}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>`+
+   `<polygon points="${quad(.16,.52,.84,.93)}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>`+
+   `<circle cx="${kn[0]}" cy="${kn[1]}" r="${(4.5+2*s).toFixed(1)}" fill="#9a9a9a"/>`;
+}
+function swing(t){
+  if(rm){cur=t;door(cur);return}
+  cancelAnimationFrame(raf);
+  const f=cur,st=performance.now();
+  const step=n=>{const p=Math.min(1,(n-st)/650),e=1-(1-p)**3;cur=f+(t-f)*e;door(cur);if(p<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+
+let last={};
+function update(){
+  let sum=0,done=0;
+  const ss=S.map(()=>0),sd=S.map(()=>0);
+  for(let i=0;i<N;i++){
+    const si=Math.floor(i/5),on=A[i]!=null;
+    $("row"+i).classList.toggle("on",on);
+    if(on){const p=pts(i);sum+=p;done++;ss[si]+=p;sd[si]++}
+  }
+  const pct=(p,n)=>n?Math.round(p/(4*n)*100):null;
+  const sc=done?pct(sum,done):0;
+  const ap=S.map((s,i)=>pct(ss[i],sd[i]));
+  const all=done===N;
+  const lo=all?Math.min(...ap):null;
+  const weak=all?S.filter((s,i)=>ap[i]===lo).map(s=>s.t.toLowerCase()):[];
+  S.forEach((s,i)=>{
+    $("v"+i).textContent=ap[i]==null?"–":ap[i]+" / 100";
+    $("b"+i).style.width=(ap[i]||0)+"%";
+    $("r"+i).classList.toggle("weak",all&&ap[i]===lo&&lo<100);
+  });
+  let v,sub;
+  if(done===0){v="Not started";sub="The door opens as your score rises. Your verdict shows once all 30 are done."}
+  else if(!all){v=(N-done)+(N-done===1?" statement left":" statements left");sub="Your score updates as you go. The verdict shows when you finish."}
+  else if(sc>=75){v="Available";sub="You notice and show what you feel, let people close, and stay when it gets hard."}
+  else if(sc>=50){v="Partly available";sub="You can let people in, but something blocks you. Your weakest area: "+weak.join(" and ")+"."}
+  else{v="Not available right now";sub="Something is taking up the space. Your weakest area: "+weak.join(" and ")+". Check whether it's capacity or a pattern."}
+  $("big").textContent=sc;
+  $("verdict").textContent=v;
+  $("sub").textContent=sub;
+  $("prog").textContent=done+" of "+N+" answered";
+  $("mScore").textContent="Score "+sc+" / 100";
+  $("mDone").textContent=done+" of "+N+" answered";
+  const fl=[];
+  if(sd[5]===5&&ap[5]<50)fl.push("“Room right now” is under 50. That points to capacity: your life is too full at the moment.");
+  const low=S.slice(0,5).map((s,i)=>sd[i]===5&&ap[i]<50?s.t.toLowerCase():null).filter(Boolean);
+  if(low.length)fl.push("Under 50 in "+low.join(", ")+". That points to a pattern.");
+  $("flags").innerHTML=fl.map(f=>`<p class="flag">${f}</p>`).join("");
+  last={sc,v,all,ap};
+  swing(done?sc/100:0);
+}
+
+$("qs").addEventListener("change",e=>{
+  const m=/^q(\d+)$/.exec(e.target.name||"");
+  if(!m)return;
+  A[+m[1]]=Number(e.target.value);
+  save();update();
+});
+
+let undo=null,ut=0;
+$("reset").addEventListener("click",()=>{
+  const b=$("reset");
+  if(undo){A=undo;undo=null;clearTimeout(ut);b.textContent="Start over"}
+  else{undo=A.slice();A=[];b.textContent="Undo";clearTimeout(ut);ut=setTimeout(()=>{undo=null;b.textContent="Start over"},8000)}
+  document.querySelectorAll("#qs input").forEach(inp=>{const i=+inp.name.slice(1);inp.checked=A[i]===Number(inp.value)});
+  save();update();
+});
+
+$("copy").addEventListener("click",()=>{
+  const b=$("copy");
+  const lines=["Am I emotionally available? "+last.sc+" / 100"+(last.all?" ("+last.v+")":" (not finished)")];
+  S.forEach((s,i)=>lines.push(s.t+": "+(last.ap[i]==null?"–":last.ap[i]+" / 100")));
+  const txt=lines.join("\n");
+  const fin=ok=>{b.textContent=ok?"Copied":"Copy failed";setTimeout(()=>b.textContent="Copy result",1800)};
+  try{navigator.clipboard.writeText(txt).then(()=>fin(true),()=>fin(false))}catch(e){fin(false)}
+});
+
+door(0);
+update();
+
+/* Real test: ECR-R scores vs Fraley's online norms (n = 17,000+) */
+const MA=2.92,SA=1.19,MX=3.56,SX=1.12,EK="ea-ecr-v1";
+const erf=x=>{const g=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return g*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-(x*x)))};
+const cdf=z=>.5*(1+erf(z/Math.SQRT2));
+const pctl=(v,m,s)=>Math.min(99,Math.max(1,Math.round(cdf((v-m)/s)*100)));
+const avTxt=z=>z<=-1?"Much more comfortable with closeness and depending on people than most.":z<-.5?"More comfortable with closeness than most.":z<=.5?"About average.":z<=1?"Less comfortable with closeness than most. You tend to keep people at a distance.":"Much less comfortable with closeness than most. This is what research means by emotionally unavailable.";
+const axTxt=z=>z<=-1?"Much less worried about being left than most.":z<-.5?"Less worried about being left than most.":z<=.5?"About average.":z<=1?"More worried about being left than most.":"Much more worried about being left than most.";
+let E={};
+try{E=JSON.parse(localStorage.getItem(EK))||{}}catch(e){E={}}
+if(E.av!=null)$("av").value=E.av;
+if(E.ax!=null)$("ax").value=E.ax;
+const ok=v=>Number.isFinite(v)&&v>=1&&v<=7;
+let you=null;
+function readEcr(){
+  const ra=$("av").value.trim().replace(",","."),rx=$("ax").value.trim().replace(",",".");
+  const a=parseFloat(ra),x=parseFloat(rx);
+  let err="";
+  if((ra&&!ok(a))||(rx&&!ok(x)))err="Scores go from 1 to 7. If you have a total, divide it by 18.";
+  $("err").textContent=err;
+  try{localStorage.setItem(EK,JSON.stringify({av:ra||null,ax:rx||null}))}catch(e){}
+  if(ok(a)&&ok(x)&&!err){
+    you={a,x};
+    const za=(a-MA)/SA,zx=(x-MX)/SX;
+    $("read").innerHTML=
+     `<div class="card"><p class="k">Avoidance: your emotional availability score</p><p class="n">${a.toFixed(2)}</p><p>Higher than about ${pctl(a,MA,SA)}% of people. ${avTxt(za)}</p></div>`+
+     `<div class="card"><p class="k">Anxiety: fear of being left</p><p class="n">${x.toFixed(2)}</p><p>Higher than about ${pctl(x,MX,SX)}% of people. ${axTxt(zx)}</p></div>`;
+  }else{
+    you=null;
+    $("read").innerHTML=`<div class="card"><p>Enter both scores to see where you land next to everyone else who took the test.</p></div>`;
+  }
+  plot();
+}
+function plot(){
+  const s=$("plot"),W=s.clientWidth,H=s.clientHeight;
+  if(!W||!H)return;
+  const nar=W<520,L=nar?36:48,Rm=18,T=26,Bm=nar?44:50;
+  const pw=W-L-Rm,ph=H-T-Bm;
+  const X=v=>L+(v-1)/6*pw,Y=v=>T+ph-(v-1)/6*ph;
+  let g=`<rect x="${X(MA-SA)}" y="${Y(MX+SX)}" width="${X(MA+SA)-X(MA-SA)}" height="${Y(MX-SX)-Y(MX+SX)}" fill="#fff" fill-opacity=".07" rx="6"/>`;
+  for(let v=1;v<=7;v++){
+    g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T+ph}" stroke="#fff" stroke-opacity=".08"/><line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".08"/>`;
+    g+=`<text x="${X(v)}" y="${T+ph+20}" text-anchor="middle">${v}</text><text x="${L-10}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  }
+  g+=`<line x1="${X(MA)}" x2="${X(MA)}" y1="${T}" y2="${T+ph}" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 5"/><line x1="${L}" x2="${L+pw}" y1="${Y(MX)}" y2="${Y(MX)}" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 5"/>`;
+  g+=`<text x="${X(MA-SA)+2}" y="${Y(MX+SX)-8}">${nar?"most people":"where most people land (middle two-thirds)"}</text>`;
+  g+=`<text x="${X(MA)+8}" y="${Y(MX)-8}">average</text>`;
+  g+=`<text x="${L+pw}" y="${H-6}" text-anchor="end">${nar?"Avoidance →":"Avoidance: discomfort with closeness →"}</text>`;
+  g+=`<text transform="translate(14,${T+ph}) rotate(-90)" text-anchor="start">${nar?"Anxiety →":"Anxiety: fear of being left →"}</text>`;
+  if(you){
+    const cx=X(you.a),cy=Y(you.x),right=cx<L+pw-60;
+    g+=`<circle cx="${cx}" cy="${cy}" r="9" style="fill:var(--score)" stroke="#000" stroke-width="3"/>`;
+    g+=`<text x="${right?cx+16:cx-16}" y="${cy+5}" text-anchor="${right?"start":"end"}" style="fill:var(--ink);font-weight:700">you</text>`;
+  }
+  s.innerHTML=g;
+}
+const plotObs=new ResizeObserver(plot);
+plotObs.observe($("plot"));
+$("ecr").addEventListener("input",readEcr);
+$("ecr").addEventListener("submit",e=>e.preventDefault());
+readEcr();
+}
+</script>
+</body>
+</html>
