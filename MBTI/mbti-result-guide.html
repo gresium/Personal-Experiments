@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type guide</title>
+<meta name="claude:search" content="A detailed guide to the 16 MBTI-style personality types. Pick a type to see its cognitive function stack, strengths, blind spots, careers including IT and cybersecurity roles, careers to avoid, work and leadership style, communication, conflict, relationships, behaviour under extreme stress, assertive versus turbulent variants and a four-week growth plan. All-black minimal design.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f2f2f2;--dim:#8a8a8a;--line:#1f1f1f;--card:#0a0a0a;--acc:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(40px,8vw,72px);font-weight:300;letter-spacing:-.02em}
+header p{color:var(--dim);max-width:62ch;margin:16px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0}
+.grid h4{grid-column:1/-1;font-size:13px;font-weight:500;color:var(--dim);margin:10px 0 0}
+.grid button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 10px;min-height:64px;text-align:left;transition:border-color .15s}
+.grid button b{display:block;font-family:"Inter Tight";font-size:22px;font-weight:700;letter-spacing:.02em}
+.grid button span{font-size:12px;color:var(--dim)}
+.grid button:hover{border-color:#555}
+.grid button.on{background:var(--acc);color:#000;border-color:var(--acc)}
+.grid button.on span{color:#333}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div class="wrap">
+  <h1>You know your type.<br>Now use it.</h1>
+  <p>Pick your four letters for the full breakdown: how your mind is wired, where you win, where you trip, which jobs fit and which don't, how you lead, fight, love and crack under pressure, and a 4-week plan to grow.</p>
+</div></header>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+
+<style>
+#out{padding:8px 0 90px}
+.hd{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
+.big{font-family:"Inter Tight";font-size:clamp(80px,18vw,150px);font-weight:700;letter-spacing:-.03em;line-height:.9}
+.hd h2{font-size:clamp(26px,4vw,36px);font-weight:300}
+.hd p{margin:6px 0 0;color:#bbb;max-width:56ch}
+.hd small{color:var(--dim)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pills span{border:1px solid #333;border-radius:999px;padding:4px 12px;font-size:13px;color:#ccc}
+.nav{position:sticky;top:0;z-index:3;background:#000;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:24px}
+.nav a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{color:var(--ink);border-color:#333}
+.sec{padding-top:40px}
+.sec>h3{font-size:clamp(26px,4vw,34px);font-weight:300;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h4{font-size:18px;font-weight:500;margin-bottom:10px}
+.box ul{margin:0;padding-left:18px}.box li{margin:5px 0}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+.wide{grid-column:1/-1}
+.fn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fn div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.fn b{font-family:"Inter Tight";font-size:30px;font-weight:700}
+.fn em{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-bottom:6px}
+.fn strong{display:block;font-weight:500;margin:4px 0}
+.fn p{margin:0;font-size:14px;color:#bbb}
+.fn div:first-child{border-color:#fff}
+.jobs{display:flex;flex-wrap:wrap;gap:8px}
+.jobs span{background:#141414;border:1px solid #262626;border-radius:8px;padding:6px 12px;font-size:14px}
+.jobs.sx span{border-color:#fff}
+.jobs.no span{color:var(--dim);text-decoration:line-through;text-decoration-color:#555}
+.at{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.at div{border:1px solid var(--line);border-radius:14px;padding:22px}
+.at b{font-family:"Inter Tight";font-size:28px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.weeks div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.weeks b{display:block;font-size:13px;color:var(--dim);font-weight:500;margin-bottom:6px}
+.fit{display:flex;gap:10px;flex-wrap:wrap}
+.fit a{flex:1 1 180px;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);text-decoration:none}
+.fit a:hover{border-color:#555}
+.fit b{font-family:"Inter Tight";font-size:24px}
+.fit small{display:block;color:var(--dim);font-size:13px}
+.note{font-size:14px;color:var(--dim);border-left:2px solid #333;padding-left:14px;margin-top:40px}
+@media(max-width:820px){.fn,.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cols,.at,.fn,.weeks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap" id="out"></main>
+
+<script>
+{
+const LT={E:"Extraverted: energy from people",I:"Introverted: energy from solitude",N:"Intuitive: patterns and possibilities",S:"Sensing: facts and the concrete",T:"Thinking: logic first",F:"Feeling: values and people first",J:"Judging: plans and closure",P:"Perceiving: flexible and open"};
+const FN={
+Ni:["Introverted Intuition","Sees where things are heading. Converges many signals into one insight or vision, often as a sudden 'I just know'."],
+Ne:["Extraverted Intuition","Sees possibilities everywhere. Jumps between ideas, connects unrelated things and asks 'what if?'."],
+Si:["Introverted Sensing","Stores detailed past experience and compares the present against it. Values reliability, routine and what's proven."],
+Se:["Extraverted Sensing","Fully present in the physical moment. Reacts fast, notices details in the environment and loves real-world action."],
+Ti:["Introverted Thinking","Builds a precise internal logic framework. Needs things to make sense from first principles."],
+Te:["Extraverted Thinking","Organises the outside world for results: metrics, plans, efficiency, decisions."],
+Fi:["Introverted Feeling","A deep internal compass of personal values. Authenticity matters more than approval."],
+Fe:["Extraverted Feeling","Reads and manages the emotional atmosphere. Builds harmony and shared values in groups."]};
+const ROLE=[["Dominant","Your core. Effortless, always on."],["Auxiliary","Your co-pilot. Balances the dominant."],["Tertiary","Your relief. Grows with age, can be childish under stress."],["Inferior","Your blind spot. Where stress breaks through."]];
+const GRIP={
+Se:"Under extreme stress you flip into sensory overload: binge-eating, binge-watching, impulsive spending, obsessing over small physical details or tidying compulsively, while losing your usual long view.",
+Ne:"Under extreme stress you start catastrophising: every possibility looks like a disaster, and you spiral through worst-case scenarios you'd normally dismiss.",
+Si:"Under extreme stress you withdraw and fixate on your body, the past or small details. You get stuck replaying old mistakes and feel physically drained.",
+Ni:"Under extreme stress you read dark meaning into everything: paranoid hunches, sure that something bad is coming, overinterpreting people's motives.",
+Te:"Under extreme stress you turn harshly critical and controlling: nitpicking everyone's competence, compulsively fixing and ordering things, cold judgment.",
+Ti:"Under extreme stress you go cold and hyper-logical: nitpicking flaws, attacking people's reasoning, doubting everyone's competence including your own.",
+Fe:"Under extreme stress emotions explode out: hypersensitive to how others see you, feeling unloved or unappreciated, sudden outbursts or tears.",
+Fi:"Under extreme stress you're flooded by feelings you normally ignore: overreacting emotionally, feeling misunderstood and unappreciated, taking things very personally."};
+const D={
+INTJ:{n:"The Architect",f:"Ni Te Fi Se",c:"Long-range strategist who builds systems and quietly executes the plan nobody else saw coming. Wants competence, autonomy and to be right about the future.",
+s:["Strategic, multi-step thinking","Independent, self-taught learner","High standards and follow-through","Spots flaws in systems instantly","Calm, objective decisions","Builds things that last"],
+b:["Dismisses ideas that seem inefficient","Comes across as cold or arrogant","Hates asking for help","Over-plans, under-shares","Impatient with emotion","Assumes others see what they see"],
+j:["Systems architect","Strategy consultant","Data scientist","Researcher","Founder","Investment analyst"],sec:["Security architect","Red team lead","Threat intel analyst","CISO track"],av:["Customer service","Sales floor","Event planning","Strict micromanaged roles"],
+w:"Give them the goal and leave them alone. Deep focus blocks, minimal meetings, autonomy over method.",team:"The strategist. Sets direction, finds the weak point in the plan, designs the system.",lead:"Leads by vision and competence. Sets high standards, delegates to capable people, low tolerance for excuses.",
+l:"Builds a mental model first, then tests it. Reads docs end to end. Hates shallow tutorials.",dec:"Decides fast internally, then gathers data to confirm. Hard to change once committed unless shown better logic.",
+cm:"Brief, precise, to the point. Skips small talk. Says what they think, sometimes too bluntly.",cf:"Argues with logic and goes quiet when it turns emotional. Wins the argument, sometimes loses the person.",
+lv:"Loyal and serious once committed. Shows love through solving problems and building a future together. Needs a partner with depth who respects their space.",
+st:"Incompetence, micromanagement, forced small talk, chaos without a plan.",r:"Solitude, a hard problem, a long walk, planning the next move.",
+g:["Explain the 'why' out loud: people can't follow a plan they never saw","Ask for input before the plan is finished","Let 80% be done sometimes","Name feelings, yours and others', before solving"],
+p:["Share one plan early and ask for feedback","Tell one person what you appreciate about them, every day","Ship something at 80% on purpose","Do one unplanned, physical thing (Se) each week for fun"],m:["ENFP","ENTP"]},
+INTP:{n:"The Logician",f:"Ti Ne Si Fe",c:"Theory-builder who needs to understand exactly how things work, down to the last edge case.",
+s:["Deep analytical thinking","Spots logical inconsistencies","Inventive problem solving","Calm and objective in debate","Learns complex systems fast","Original ideas"],
+b:["Analysis paralysis","Loses interest once the puzzle is solved","Neglects deadlines and admin","Forgets feelings in arguments","Hard to commit to one answer","Withdraws for long periods"],
+j:["Software engineer","Researcher","Mathematician","Systems analyst","Game designer","Professor"],sec:["Reverse engineer","Malware analyst","Vulnerability researcher","Cryptographer"],av:["Sales","Strict admin","Customer-facing support","Rigid bureaucracy"],
+w:"Freedom to explore, interesting problems, no pointless rules. Async over meetings.",team:"The analyst. Finds the flaw in the logic, prototypes clever solutions.",lead:"Leads reluctantly, by expertise. Gives autonomy, avoids managing people's emotions.",
+l:"Pulls things apart to see how they work. Follows tangents deep.",dec:"Weighs every angle, hard to finish. Wants certainty that rarely comes.",
+cm:"Precise, qualified, full of 'technically'. Thinks out loud in theories.",cf:"Debates the logic and misses the emotion. Avoids conflict about feelings.",
+lv:"Shows love by sharing ideas and time. Needs space and a partner who tolerates their head being elsewhere.",
+st:"Rigid rules without reasons, emotional pressure, repetitive work.",r:"A rabbit hole, solitude, games or puzzles.",
+g:["Ship the thing even if the theory isn't perfect","Set external deadlines","Check in on people, not just ideas","Pick a 'good enough' answer"],
+p:["Finish one small project end to end","Set a public deadline for one thing","Ask one person how they're doing and actually listen","Build a weekly routine for admin"],m:["ENTJ","ESTJ"]},
+ENTJ:{n:"The Commander",f:"Te Ni Se Fi",c:"Natural leader who sees the goal, builds the team and drives it there, fast.",
+s:["Decisive leadership","Vision plus execution","Organises people and resources","Confident under pressure","Strategic negotiator","Turns chaos into structure"],
+b:["Steamrolls slower people","Impatient with feelings","Workaholic","Hard to admit being wrong","Intimidating","Overvalues efficiency"],
+j:["CEO / founder","Management consultant","Program director","Lawyer","Investor","Operations lead"],sec:["CISO","Security program manager","Incident commander","Security consultancy owner"],av:["Repetitive support","Roles with no authority","Slow bureaucracy","Pure solo research"],
+w:"Clear authority, ambitious targets, competent people around them.",team:"The driver. Sets goals, assigns roles, pushes to the finish.",lead:"Direct, demanding, results-first. Promotes competence, cuts what doesn't work.",
+l:"Learns fastest when it's tied to a goal. Wants the efficient path.",dec:"Fast and firm. Decides with incomplete data and corrects on the move.",
+cm:"Direct, confident, structured. Expects the same back.",cf:"Confronts head-on and wants resolution now. Can win while damaging trust.",
+lv:"Committed and protective. Plans a future together. Needs a strong partner who pushes back.",
+st:"Inefficiency, lack of control, incompetent leadership above them.",r:"A win, a plan, physical exercise.",
+g:["Listen fully before deciding","Build trust, not just results","Rest is part of performance","Ask how people feel about the plan"],
+p:["Hold one meeting where you only ask questions","Take a full day off with no work","Ask a team member for honest feedback","Write down what you feel once a week (Fi)"],m:["INTP","INFP"]},
+ENTP:{n:"The Debater",f:"Ne Ti Fe Si",c:"Idea generator who challenges every assumption and finds the loophole nobody else saw.",
+s:["Rapid idea generation","Sharp wit","Sees loopholes and angles","Adapts on the fly","Persuasive","Learns anything quickly"],
+b:["Starts more than finishes","Argues for sport","Bored by detail","Procrastinates","Overcommits","Can seem insincere"],
+j:["Entrepreneur","Product strategist","Lawyer","Creative director","Innovation lead","Consultant"],sec:["Penetration tester","Social engineering tester","Bug bounty hunter","Security evangelist"],av:["Data entry","Strict compliance","Repetitive ops","Highly scripted roles"],
+w:"Variety, brainstorming, freedom to experiment, a partner who finishes things.",team:"The innovator. Generates options, stress-tests ideas, breaks deadlocks.",lead:"Inspires with ideas, flexible, hates managing details.",
+l:"Debating, experimenting, breaking things. Needs novelty.",dec:"Keeps options open too long, then jumps.",
+cm:"Fast, witty, provocative. Plays devil's advocate.",cf:"Enjoys the argument, forgets others don't.",
+lv:"Fun, exciting, mentally stimulating. Needs a partner who can match their mind.",
+st:"Routine, micromanagement, people who won't engage with ideas.",r:"A good debate, something new, social time.",
+g:["Pick one project and finish it","Ask before playing devil's advocate","Build systems for boring tasks","Follow through on small promises"],
+p:["Finish one thing you started","Track your commitments in one list","Have one conversation without arguing","Build one routine and keep it (Si)"],m:["INFJ","INTJ"]},
+INFJ:{n:"The Advocate",f:"Ni Fe Ti Se",c:"Quiet visionary driven by meaning, who reads people deeply and works toward a better future.",
+s:["Deep insight into people","Vision with purpose","Principled and determined","Writes powerfully","Calm presence","Long-term planning"],
+b:["Perfectionism","Absorbs others' stress","Avoids conflict until it explodes","Hard to read","Door-slams people","Overthinks"],
+j:["Psychologist","Writer","Counsellor","UX researcher","Nonprofit lead","Teacher"],sec:["Security awareness lead","Privacy officer","OSINT / threat intel","Trust and safety"],av:["Aggressive sales","High-noise open offices","Pure number-crunching","Cutthroat environments"],
+w:"Meaningful mission, quiet space, a few deep relationships at work.",team:"The visionary counsellor. Sees where the team is going and who's struggling.",lead:"Leads by values and example. Develops people one to one.",
+l:"Learns through meaning: needs to know why it matters.",dec:"Intuitive, slow to commit, stubborn once decided.",
+cm:"Warm, careful, layered. Says less than they know.",cf:"Avoids, then cuts off completely.",
+lv:"Deep, loyal, wants a soulmate-level connection.",
+st:"Injustice, conflict, being misunderstood, overstimulation.",r:"Solitude, writing, nature, one trusted person.",
+g:["Say the hard thing early","Protect your energy with boundaries","Done beats perfect","Let people see you"],
+p:["Raise one small issue early this week","Say no to one request","Ship one imperfect piece of work","Do one physical, present-moment activity (Se)"],m:["ENTP","ENFP"]},
+INFP:{n:"The Mediator",f:"Fi Ne Si Te",c:"Idealist with strong inner values, creative and quietly intense about what matters.",
+s:["Creative and original","Strong values","Empathy and authenticity","Deep focus on meaningful work","Writing and expression","Open-minded"],
+b:["Takes criticism personally","Avoids admin","Struggles with deadlines","Withdraws instead of confronting","Self-critical","Idealises then gets disappointed"],
+j:["Writer","Designer","Therapist","Content creator","Teacher","Translator"],sec:["Privacy advocate","Security content creator","Ethics and policy","UX security"],av:["Sales targets","Harsh corporate","Strict admin","Debt collection"],
+w:"Autonomy, meaningful projects, supportive people.",team:"The conscience. Keeps the team honest about values.",lead:"Leads by inspiration and authenticity, avoids authority.",
+l:"Through personal interest and story.",dec:"By values. Slow on practical decisions.",
+cm:"Gentle, sincere, metaphor-rich.",cf:"Withdraws, then holds firm on values.",
+lv:"Romantic, devoted, idealistic.",
+st:"Values violated, harsh criticism, cold environments.",r:"Creative work, music, journaling.",
+g:["Separate feedback on work from judgment of you","Break dreams into weekly tasks","Speak up early","Build simple systems (Te)"],
+p:["Set three concrete tasks for one goal","Ask for feedback on purpose","Have one honest conversation","Use a to-do list daily"],m:["ENFJ","ENTJ"]},
+ENFJ:{n:"The Protagonist",f:"Fe Ni Se Ti",c:"Charismatic leader who reads people instantly and moves groups toward a shared goal.",
+s:["Inspires and persuades","Reads group dynamics","Organises people around a vision","Develops others","Strong communicator","Diplomatic"],
+b:["Overcommits to others","Takes things personally","Avoids necessary conflict","Neglects own needs","Can be controlling 'for your own good'","Needs approval"],
+j:["Team lead","Coach / trainer","HR / people lead","Politician","Sales leader","Teacher"],sec:["Security awareness trainer","SOC manager","Security community lead","CISO (people side)"],av:["Isolated solo work","Cold data roles","No human contact","Rigid back-office"],
+w:"Collaborative team, leadership role, a mission to rally behind.",team:"The connector. Aligns people, mediates, motivates.",lead:"Coaching, visionary, people-first.",
+l:"Teaching others and discussing.",dec:"Considers impact on people first.",
+cm:"Warm, persuasive, reads the room.",cf:"Smooths it over, sometimes too fast.",
+lv:"Generous, devoted, invested in partner's growth.",
+st:"Disharmony, being disliked, feeling useless.",r:"Close friends, helping someone, a plan.",
+g:["Say no without guilt","Let people own their problems","Check your needs first","Test your logic (Ti)"],
+p:["Say no to one thing","Spend one evening only on yourself","Let someone solve their own problem","Analyse one decision purely on logic"],m:["INFP","ISFP"]},
+ENFP:{n:"The Campaigner",f:"Ne Fi Te Si",c:"Enthusiastic connector who sees potential in everything and everyone.",
+s:["Contagious energy","Creative connections","Warm people-reader","Improvises","Inspires","Curious about everything"],
+b:["Scattered focus","Overpromises","Weak follow-through","Emotional swings","Avoids routine","Over-optimistic"],
+j:["Marketing / brand","Founder","Journalist","Coach","Community lead","Actor"],sec:["Social engineering tester","Security community manager","Security journalist","Awareness campaigns"],av:["Data entry","Rigid compliance","Isolated repetitive work","Strict hierarchy"],
+w:"Variety, people, creative freedom.",team:"The spark. Generates energy and ideas.",lead:"Inspiring, democratic, hates micromanaging.",
+l:"Excitement and people, short bursts.",dec:"Gut and values, sometimes impulsive.",
+cm:"Enthusiastic, expressive, tangent-heavy.",cf:"Feels it deeply, wants to talk it out.",
+lv:"Passionate, playful, affectionate.",
+st:"Routine, rules without reasons, feeling boxed in.",r:"Friends, new experiences, creative play.",
+g:["Finish before starting the next thing","Use calendars and checklists","Underpromise, overdeliver","Build one routine (Si)"],
+p:["Finish one open project","Plan the week every Sunday","Say no to one new idea","Keep one daily habit for 7 days"],m:["INTJ","INFJ"]},
+ISTJ:{n:"The Logistician",f:"Si Te Fi Ne",c:"Reliable, factual, thorough. The person systems actually depend on.",
+s:["Dependable","Detail-oriented","Strong duty","Follows process precisely","Honest","Calm"],
+b:["Resists change","Rigid with rules","Undervalues feelings","Hard on mistakes","Slow to trust new ideas","Overworks"],
+j:["Accountant","Auditor","Project manager","Engineer","Operations","Logistics"],sec:["IT auditor","Compliance / GRC","SOC analyst","Systems administrator"],av:["Improv-heavy roles","Chaotic startups","Pure creative","Vague sales"],
+w:"Clear expectations, stable structure.",team:"The backbone. Keeps standards and process.",lead:"By example and procedure.",
+l:"Step by step from fundamentals.",dec:"Based on facts and precedent.",
+cm:"Factual, concise, literal.",cf:"Cites the rules and facts.",
+lv:"Steady, loyal, shows love through reliability.",
+st:"Chaos, last-minute changes, sloppy work.",r:"Routine, order, quiet.",
+g:["Try the new way once","Explain rules, don't just enforce","Appreciate effort","Explore possibilities (Ne)"],
+p:["Try one new tool or method","Praise one person's effort","Brainstorm 10 options before deciding","Change one routine on purpose"],m:["ESFP","ESTP"]},
+ISFJ:{n:"The Defender",f:"Si Fe Ti Ne",c:"Quietly devoted protector who remembers details and looks after people.",
+s:["Loyal and caring","Detail memory","Hardworking","Practical support","Patient","Reliable"],
+b:["Overworks without credit","Avoids conflict","Resists change","Neglects self","Bottles resentment","Too modest"],
+j:["Nurse","Teacher","Administrator","Social worker","Support lead","Librarian"],sec:["IT support / helpdesk","Security operations","Data protection officer","Compliance"],av:["Cutthroat sales","Constant change","Public conflict roles","High-risk trading"],
+w:"Stable team, appreciation, helping people directly.",team:"The caretaker. Makes sure nothing and nobody falls through.",lead:"Supportive, organised, quiet.",
+l:"Hands-on with clear steps.",dec:"Considers precedent and people.",
+cm:"Kind, careful, polite.",cf:"Avoids, then hurt silence.",
+lv:"Devoted, attentive to small needs.",
+st:"Conflict, feeling unappreciated, chaos.",r:"Home, comfort, close people.",
+g:["Ask for credit and help","Say no","Change can be safe","Voice opinions"],
+p:["Ask for help once","Say what you need","Try one new thing","Take credit for one win"],m:["ESFP","ESTP"]},
+ESTJ:{n:"The Executive",f:"Te Si Ne Fi",c:"Organiser who builds order, enforces standards and gets things done.",
+s:["Organised and decisive","Clear communicator","Takes charge","Efficient","Reliable","Fair by the rules"],
+b:["Inflexible","Blunt","Dismisses emotion","Judges unconventional people","Controlling","Stubborn"],
+j:["Manager","Operations director","Police / military","Judge","Project lead","Bank manager"],sec:["Security operations manager","GRC lead","IT audit lead","Compliance director"],av:["Unstructured creative","Abstract research","Chaotic startups","Pure counselling"],
+w:"Clear hierarchy, measurable goals.",team:"The organiser. Builds the process, holds deadlines.",lead:"Structured, directive, accountable.",
+l:"Structured courses, clear assessment.",dec:"Fast, based on facts and experience.",
+cm:"Direct, clear, no-nonsense.",cf:"Confronts directly, wants rules followed.",
+lv:"Committed, traditional, provider.",
+st:"Inefficiency, rule-breaking, ambiguity.",r:"Getting something done, exercise.",
+g:["Ask questions before giving orders","Value different methods","Soften delivery","Check feelings (Fi)"],
+p:["Ask 'what do you think?' first","Let someone do it their way","Reflect on how you feel daily","Try one unconventional idea"],m:["ISTP","ISFP"]},
+ESFJ:{n:"The Consul",f:"Fe Si Ne Ti",c:"Warm organiser who keeps people connected and everything running smoothly.",
+s:["Caring and social","Organises people","Loyal","Creates harmony","Practical","Remembers details about people"],
+b:["Needs approval","Sensitive to criticism","Rigid on social norms","Gossip risk","Overcommits","People-pleasing"],
+j:["HR","Teacher","Healthcare","Event manager","Customer success","Office manager"],sec:["Security awareness","IT support lead","Vendor management","Compliance coordination"],av:["Isolated research","Harsh critique roles","Remote solo work","Abstract theory"],
+w:"Harmony, appreciation, clear roles.",team:"The host. Keeps morale and logistics together.",lead:"Supportive, organised, people-aware.",
+l:"Group learning, encouragement.",dec:"Considers social impact and tradition.",
+cm:"Friendly, warm, inclusive.",cf:"Seeks harmony quickly.",
+lv:"Caring, attentive, traditional.",
+st:"Conflict, criticism, being ignored.",r:"Friends, helping, celebrations.",
+g:["Your worth isn't approval","Disagree openly","Try the unfamiliar","Think it through logically (Ti)"],
+p:["Disagree once kindly","Do one thing just for you","Analyse a decision on pros/cons","Try one new idea"],m:["ISFP","ISTP"]},
+ISTP:{n:"The Virtuoso",f:"Ti Se Ni Fe",c:"Calm, hands-on problem solver who learns by taking things apart.",
+s:["Cool under pressure","Practical troubleshooting","Technical skill","Efficient","Independent","Adaptable"],
+b:["Detached","Risk-taking","Bored by long plans","Hard to commit","Private","Blunt"],
+j:["Engineer","Mechanic","Pilot","Forensics","DevOps","Paramedic"],sec:["Incident responder","Penetration tester","Hardware hacker","Digital forensics"],av:["Heavy meetings","Emotional labour","Rigid bureaucracy","Sales pitching"],
+w:"Hands-on problems, autonomy.",team:"The fixer. Solves the crisis quietly.",lead:"Leads in crisis, hands-off otherwise.",
+l:"By doing.",dec:"Quick, practical, in the moment.",
+cm:"Few words, factual.",cf:"Disengages or fixes the problem.",
+lv:"Shows love through action, needs space.",
+st:"Pointless rules, drama, being watched.",r:"Physical activity, tinkering.",
+g:["Share what you think","Plan beyond next month","Commit to people","Express appreciation (Fe)"],
+p:["Tell someone what you're working on","Write a 6-month goal","Show appreciation once a day","Keep one commitment you'd rather drop"],m:["ESTJ","ESFJ"]},
+ISFP:{n:"The Adventurer",f:"Fi Se Ni Te",c:"Gentle, artistic, present-focused, stubbornly true to themselves.",
+s:["Aesthetic sense","Kind and flexible","Lives in the moment","Authentic","Hands-on skill","Observant"],
+b:["Avoids planning","Self-critical","Withdraws from conflict","Unpredictable","Undersells self","Dislikes structure"],
+j:["Designer","Artist","Chef","Photographer","Vet / nurse","Tattoo artist"],sec:["UI / UX for security tools","Security visual design","Forensic imaging","Support"],av:["Corporate politics","Rigid deadlines","Harsh sales","Pure admin"],
+w:"Creative freedom, calm environment.",team:"The craftsperson. Makes it good and real.",lead:"Gentle, by example.",
+l:"Hands-on and visual.",dec:"By values and feel.",
+cm:"Quiet, sincere, shows rather than tells.",cf:"Withdraws.",
+lv:"Affectionate, devoted, present.",
+st:"Pressure, criticism, rigid schedules.",r:"Nature, art, music.",
+g:["Plan a little ahead","Speak up","Show your work","Use structure (Te)"],
+p:["Plan one week ahead","Share one piece of work","Set one measurable goal","Speak up once in a group"],m:["ENFJ","ESFJ"]},
+ESTP:{n:"The Entrepreneur",f:"Se Ti Fe Ni",c:"Fast, bold, action-first. Reads the room and moves before others finish thinking.",
+s:["Quick action","Reads situations","Persuasive","Thrives in crisis","Practical","Charismatic"],
+b:["Impulsive","Impatient with theory","Ignores long-term risk","Rule-bending","Easily bored","Insensitive"],
+j:["Sales","Entrepreneur","Paramedic","Trader","Negotiator","Detective"],sec:["Incident responder","Physical pentester","Red team operator","Security sales"],av:["Long research","Desk-only admin","Theory roles","Slow bureaucracy"],
+w:"Action, variety, quick results.",team:"The closer. Makes it happen now.",lead:"Hands-on, energetic, pragmatic.",
+l:"By doing with real stakes.",dec:"Instant and practical.",
+cm:"Direct, energetic, humorous.",cf:"Faces it head-on, moves on fast.",
+lv:"Exciting, spontaneous, generous.",
+st:"Boredom, long meetings.",r:"Action, sport, people.",
+g:["Pause before big decisions","Finish the boring part","Think further ahead (Ni)","Consider impact on others"],
+p:["Wait 24h on one big decision","Finish one boring task","Write a 1-year plan","Ask how a decision affects others"],m:["ISTJ","ISFJ"]},
+ESFP:{n:"The Entertainer",f:"Se Fi Te Ni",c:"Spontaneous, warm, energetic. Makes every room more alive.",
+s:["Energy and charm","Practical help","Adaptable","Present and fun","Generous","Great with people"],
+b:["Avoids long-term planning","Distractible","Conflict-avoidant","Impulsive spending","Dislikes theory","Takes criticism hard"],
+j:["Performer","Sales","Hospitality","Event planner","Trainer","Stylist"],sec:["Security awareness trainer","Social engineering tester","Community / events"],av:["Isolated desk work","Heavy theory","Long-term research","Strict compliance"],
+w:"People, variety, visible results.",team:"The energiser. Lifts morale.",lead:"Encouraging, hands-on, fun.",
+l:"Interactive and social.",dec:"In the moment, by feel.",
+cm:"Lively, warm, expressive.",cf:"Avoids, then emotional.",
+lv:"Playful, generous, affectionate.",
+st:"Isolation, routine, negativity.",r:"People, music, movement.",
+g:["Plan the future","Face conflict early","Budget","Think long-term (Ni)"],
+p:["Make a monthly budget","Raise one issue early","Set one 6-month goal","Spend 20 min a day on focused learning"],m:["ISFJ","ISTJ"]}};
+const order=["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
+const GN=["Analysts","Diplomats","Sentinels","Explorers"];
+const grp=t=>t[1]==="N"?(t[2]==="T"?GN[0]:GN[1]):(t[3]==="J"?GN[2]:GN[3]);
+const $=id=>document.getElementById(id);
+$("grid").innerHTML=GN.map((g,i)=>`<h4>${g}</h4>`+order.slice(i*4,i*4+4).map(t=>`<button data-t="${t}"><b>${t}</b><span>${D[t].n}</span></button>`).join("")).join("");
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const chips=(a,c="")=>`<div class="jobs ${c}">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
+const NAV=[["core","Core"],["mind","Mind"],["edge","Strengths"],["career","Career"],["work","Work"],["people","People"],["stress","Stress"],["variant","A vs T"],["grow","Growth"]];
+function show(t){
+  const d=D[t];document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(!d){$("out").innerHTML="";return}
+  const f=d.f.split(" "),inf=f[3];
+  $("out").innerHTML=`
+  <div class="hd" id="core"><div class="big">${t}</div><div><h2>${d.n}</h2><small>${grp(t)} · ${f.join(" → ")}</small><p>${d.c}</p></div></div>
+  <div class="pills">${[...t].map(l=>`<span>${LT[l]}</span>`).join("")}</div>
+  <nav class="nav">${NAV.map(n=>`<a href="#${t.toLowerCase()}" data-go="${n[0]}">${n[1]}</a>`).join("")}</nav>
+
+  <section class="sec" id="mind"><h3>How your mind runs</h3>
+  <div class="fn">${f.map((x,i)=>`<div><em>${ROLE[i][0]}</em><b>${x}</b><strong>${FN[x][0]}</strong><p>${FN[x][1]}</p><p style="margin-top:8px;color:var(--dim)">${ROLE[i][1]}</p></div>`).join("")}</div></section>
+
+  <section class="sec" id="edge"><h3>Strengths and blind spots</h3>
+  <div class="cols"><div class="box"><h4>Strengths</h4>${li(d.s)}</div><div class="box"><h4>Blind spots</h4>${li(d.b)}</div></div></section>
+
+  <section class="sec" id="career"><h3>Career</h3>
+  <div class="cols">
+   <div class="box wide"><h4>Best fits</h4>${chips(d.j)}</div>
+   <div class="box"><h4>IT and security roles</h4>${chips(d.sec,"sx")}</div>
+   <div class="box"><h4>Usually a bad fit</h4>${chips(d.av,"no")}</div>
+  </div></section>
+
+  <section class="sec" id="work"><h3>Work style</h3>
+  <div class="cols">
+   <div class="box"><h4>Ideal environment</h4><p>${d.w}</p></div>
+   <div class="box"><h4>Role in a team</h4><p>${d.team}</p></div>
+   <div class="box"><h4>Leadership style</h4><p>${d.lead}</p></div>
+   <div class="box"><h4>Decision making</h4><p>${d.dec}</p></div>
+   <div class="box wide"><h4>How you learn best</h4><p>${d.l}</p></div>
+  </div></section>
+
+  <section class="sec" id="people"><h3>People</h3>
+  <div class="cols">
+   <div class="box"><h4>Communication</h4><p>${d.cm}</p></div>
+   <div class="box"><h4>Conflict</h4><p>${d.cf}</p></div>
+   <div class="box wide"><h4>Relationships</h4><p>${d.lv}</p></div>
+   <div class="box wide"><h4>Often clicks with</h4><div class="fit">${d.m.map(x=>`<a href="#${x.toLowerCase()}"><b>${x}</b><small>${D[x].n}</small></a>`).join("")}</div></div>
+  </div></section>
+
+  <section class="sec" id="stress"><h3>Stress</h3>
+  <div class="cols">
+   <div class="box"><h4>What drains you</h4><p>${d.st}</p></div>
+   <div class="box"><h4>How you reset</h4><p>${d.r}</p></div>
+   <div class="box wide"><h4>In the grip (inferior ${inf})</h4><p>${GRIP[inf]}</p><p style="color:var(--dim)">Way out: rest, step away from the trigger, and return to your dominant ${f[0]} through what normally feeds it.</p></div>
+  </div></section>
+
+  <section class="sec" id="variant"><h3>${t}-A vs ${t}-T</h3>
+  <div class="at">
+   <div><b>${t}-A</b><p>Assertive. Self-assured and steady under pressure, recovers fast from setbacks. The ${d.n.replace("The ","").toLowerCase()} strengths come with less self-doubt. Risk: overconfidence, ignoring warning signs, not improving because things feel fine.</p></div>
+   <div><b>${t}-T</b><p>Turbulent. Self-critical, perfectionistic, more sensitive to stress and feedback. Pushes harder to improve and catches problems earlier. Risk: burnout, second-guessing, stress hitting harder than it needs to.</p></div>
+  </div></section>
+
+  <section class="sec" id="grow"><h3>Growth</h3>
+  <div class="box" style="margin-bottom:12px"><h4>What to work on</h4>${li(d.g)}</div>
+  <div class="weeks">${d.p.map((x,i)=>`<div><b>Week ${i+1}</b>${x}</div>`).join("")}</div></section>
+
+  <p class="note">Types are tendencies, not limits. The function stack follows the standard Jungian/MBTI model. If you scored close to 50% on a letter, read the neighbouring type too.</p>`;
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.t.toLowerCase()});
+$("out").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"})});
+const route=()=>{const t=location.hash.slice(1).toUpperCase();show(D[t]?t:"");if(D[t])$("out").scrollIntoView({behavior:"smooth"})};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
