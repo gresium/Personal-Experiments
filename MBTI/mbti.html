@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Five personality test</title>
+<meta name="claude:search" content="A 50-question Big Five personality test using the public-domain IPIP item set, scored entirely in the browser with nothing sent anywhere. You rate statements on a five-point scale and get scores for extraversion, agreeableness, conscientiousness, emotional stability and intellect, plus an estimated MBTI-style type. All-black minimal design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f2f2f2;--dim:#8a8a8a;--line:#222;--card:#0b0b0b;--acc:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:62vh;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,8vw,76px);font-weight:300;letter-spacing:-.02em}
+.hero p{color:var(--dim);max-width:56ch;margin:20px 0 28px}
+.btn{background:var(--acc);color:#000;border:0;border-radius:999px;padding:14px 28px;min-height:48px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #444}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.meta{display:flex;gap:24px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin-top:28px}
+.meta b{color:var(--ink);font-weight:500}
+</style>
+<section id="intro" class="hero">
+  <div class="wrap">
+    <h1>Who you are,<br>measured.</h1>
+    <p>50 statements from the IPIP Big Five markers (Goldberg, public domain), the same item set used in research. Rate how accurately each one describes you as you generally are now, not as you wish to be. Everything runs in your browser and nothing is sent anywhere.</p>
+    <button class="btn" id="start">Start the test</button>
+    <div class="meta"><span><b>50</b> questions</span><span><b>~8</b> minutes</span><span><b>0</b> servers</span></div>
+  </div>
+</section>
+
+<style>
+#quiz{display:none;padding:28px 0 60px}
+.top{position:sticky;top:0;background:#000;padding:14px 0;z-index:2;border-bottom:1px solid var(--line)}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.count{display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}
+.q{padding:22px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 14px;font-size:18px}
+.q p span{color:var(--dim);font-size:14px;margin-right:10px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 4px;border:1px solid #2a2a2a;border-radius:10px;font-size:13px;color:var(--dim);cursor:pointer;transition:all .15s}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale input:checked+label{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}
+.scale input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.scale label:hover{border-color:#666;color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+@media(max-width:520px){.scale label{font-size:11px}}
+</style>
+<section id="quiz">
+  <div class="top"><div class="wrap">
+    <div class="count"><span id="pg">Page 1 of 5</span><span id="done">0 / 50 answered</span></div>
+    <div class="bar"><i id="prog"></i></div>
+  </div></div>
+  <div class="wrap">
+    <div id="items"></div>
+    <div class="nav">
+      <button class="btn ghost" id="back">Back</button>
+      <button class="btn" id="next" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#result{display:none;padding:48px 0 80px}
+#result h2{font-size:clamp(34px,6vw,52px);font-weight:300}
+.type{font-family:"Inter Tight";font-size:clamp(72px,18vw,150px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:20px 0 6px}
+.sub{color:var(--dim);margin:0 0 40px}
+.trait{padding:22px 0;border-top:1px solid var(--line)}
+.trow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.trow h3{font-size:22px;font-weight:500}
+.trow b{font-family:"Inter Tight";font-size:28px;font-weight:300}
+.tb{height:8px;background:var(--line);border-radius:8px;margin:12px 0;overflow:hidden}
+.tb i{display:block;height:100%;background:var(--acc)}
+.band{font-size:13px;color:var(--dim)}
+.trait p{margin:6px 0 0;color:#c8c8c8}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 0}
+.lt{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.lt strong{font-family:"Inter Tight";font-size:30px;font-weight:700}
+.lt span{display:block;font-size:13px;color:var(--dim)}
+.sec{margin-top:52px}
+.sec h3{font-size:26px;font-weight:500;margin-bottom:8px}
+.note{font-size:14px;color:var(--dim);border-left:2px solid #333;padding-left:14px;margin-top:40px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+</style>
+<section id="result"><div class="wrap">
+  <h2>Your result</h2>
+  <div class="type" id="type"></div>
+  <p class="sub" id="typesub"></p>
+  <div id="traits"></div>
+  <div class="sec">
+    <h3>How the type was derived</h3>
+    <p style="color:var(--dim);margin:0">Each letter comes from one Big Five trait. The further a score is from the 50% midpoint, the clearer the preference.</p>
+    <div class="letters" id="letters"></div>
+  </div>
+  <p class="note">Scores are the percentage of the possible range (10–50 raw points) per trait, not a comparison against a population norm. The MBTI letters are an estimate from known Big Five correlations; the official MBTI is a separate commercial instrument. Item source: International Personality Item Pool, ipip.ori.org.</p>
+  <div class="acts">
+    <button class="btn" id="copy">Copy results</button>
+    <button class="btn ghost" id="redo">Retake</button>
+  </div>
+</div></section>
+
+<script>
+{
+const T={E:"Extraversion",A:"Agreeableness",C:"Conscientiousness",S:"Emotional stability",O:"Intellect / openness"};
+const Q=[
+["Am the life of the party.","E",1],["Feel little concern for others.","A",-1],["Am always prepared.","C",1],["Get stressed out easily.","S",-1],["Have a rich vocabulary.","O",1],
+["Don't talk a lot.","E",-1],["Am interested in people.","A",1],["Leave my belongings around.","C",-1],["Am relaxed most of the time.","S",1],["Have difficulty understanding abstract ideas.","O",-1],
+["Feel comfortable around people.","E",1],["Insult people.","A",-1],["Pay attention to details.","C",1],["Worry about things.","S",-1],["Have a vivid imagination.","O",1],
+["Keep in the background.","E",-1],["Sympathize with others' feelings.","A",1],["Make a mess of things.","C",-1],["Seldom feel blue.","S",1],["Am not interested in abstract ideas.","O",-1],
+["Start conversations.","E",1],["Am not interested in other people's problems.","A",-1],["Get chores done right away.","C",1],["Am easily disturbed.","S",-1],["Have excellent ideas.","O",1],
+["Have little to say.","E",-1],["Have a soft heart.","A",1],["Often forget to put things back in their proper place.","C",-1],["Get upset easily.","S",-1],["Do not have a good imagination.","O",-1],
+["Talk to a lot of different people at parties.","E",1],["Am not really interested in others.","A",-1],["Like order.","C",1],["Change my mood a lot.","S",-1],["Am quick to understand things.","O",1],
+["Don't like to draw attention to myself.","E",-1],["Take time out for others.","A",1],["Shirk my duties.","C",-1],["Have frequent mood swings.","S",-1],["Use difficult words.","O",1],
+["Don't mind being the center of attention.","E",1],["Feel others' emotions.","A",1],["Follow a schedule.","C",1],["Get irritated easily.","S",-1],["Spend time reflecting on things.","O",1],
+["Am quiet around strangers.","E",-1],["Make people feel at ease.","A",1],["Am exacting in my work.","C",1],["Often feel blue.","S",-1],["Am full of ideas.","O",1]];
+const L=["Very inaccurate","Inaccurate","Neutral","Accurate","Very accurate"];
+const D={
+E:["Reserved and independent. You recharge alone and keep social energy for people who matter.","Balanced. Social when it's useful, fine alone when it's not.","Outgoing and energized by people. You take up space in a room."],
+A:["Tough-minded and direct. You put truth and outcomes before harmony and aren't easily guilted.","Cooperative when it makes sense, firm when it doesn't.","Warm, trusting and considerate. You naturally look after others."],
+C:["Flexible and spontaneous. You work in bursts and dislike rigid structure.","Organised when it counts, relaxed about the rest.","Disciplined, ordered and reliable. You plan and you finish."],
+S:["Reactive. You feel stress and mood shifts strongly, which also makes you alert to threats.","Mostly steady, with pressure points.","Calm and resilient. Stress rarely knocks you off course."],
+O:["Practical and concrete. You prefer the proven over the abstract.","Curious in some areas, grounded in others.","Abstract thinker, idea-driven and hungry for complexity."]};
+const PER=10,PAGES=Q.length/PER,KEY="ipip50-v1";
+let ans=Array(Q.length).fill(0),page=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.length===Q.length)ans=s}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
+function render(){
+  const s=page*PER;
+  $("items").innerHTML=Q.slice(s,s+PER).map((q,k)=>{const i=s+k;return `<div class="q"><p><span>${i+1}</span>${q[0]}</p><div class="scale">${L.map((l,v)=>`<input type="radio" name="q${i}" id="q${i}v${v+1}" value="${v+1}"${ans[i]===v+1?" checked":""}><label for="q${i}v${v+1}">${l}</label>`).join("")}</div></div>`}).join("");
+  $("pg").textContent=`Page ${page+1} of ${PAGES}`;
+  $("back").style.visibility=page?"visible":"hidden";
+  $("next").textContent=page===PAGES-1?"See result":"Next";
+  upd();
+}
+function upd(){
+  const n=ans.filter(Boolean).length;
+  $("done").textContent=`${n} / ${Q.length} answered`;
+  $("prog").style.width=n/Q.length*100+"%";
+  $("next").disabled=ans.slice(page*PER,page*PER+PER).some(a=>!a);
+}
+$("items").addEventListener("change",e=>{const i=+e.target.name.slice(1);ans[i]=+e.target.value;save();upd()});
+const show=id=>["intro","quiz","result"].forEach(x=>$(x).style.display=x===id?(x==="intro"?"flex":"block"):"none");
+$("start").addEventListener("click",()=>{const f=ans.findIndex(a=>!a);page=f<0?PAGES-1:Math.floor(f/PER);show("quiz");render();scrollTo(0,0)});
+$("back").addEventListener("click",()=>{if(page){page--;render();scrollTo(0,0)}});
+$("next").addEventListener("click",()=>{if(page<PAGES-1){page++;render();scrollTo(0,0)}else{result();show("result");scrollTo(0,0)}});
+$("redo").addEventListener("click",()=>{ans=Array(Q.length).fill(0);save();page=0;show("intro");scrollTo(0,0)});
+let txt="";
+function result(){
+  const sum={E:0,A:0,C:0,S:0,O:0};
+  Q.forEach((q,i)=>sum[q[1]]+=q[2]>0?ans[i]:6-ans[i]);
+  const p={};for(const k in sum)p[k]=Math.round((sum[k]-10)/40*100);
+  const lv=v=>v<40?0:v<=60?1:2,bn=["Low","Moderate","High"];
+  $("traits").innerHTML=Object.keys(T).map(k=>`<div class="trait"><div class="trow"><h3>${T[k]}</h3><b>${p[k]}%</b></div><div class="tb"><i style="width:${p[k]}%"></i></div><span class="band">${bn[lv(p[k])]}</span><p>${D[k][lv(p[k])]}</p></div>`).join("");
+  const m=[[p.E>=50?"E":"I",p.E>=50?"Extraverted":"Introverted","Extraversion",p.E],
+           [p.O>=50?"N":"S",p.O>=50?"Intuitive":"Sensing","Intellect",p.O],
+           [p.A<50?"T":"F",p.A<50?"Thinking":"Feeling","Agreeableness",p.A],
+           [p.C>=50?"J":"P",p.C>=50?"Judging":"Perceiving","Conscientiousness",p.C]];
+  const id=p.S>=50?"A":"T",type=m.map(x=>x[0]).join("");
+  $("type").textContent=type+"-"+id;
+  $("typesub").textContent=(p.S>=50?"Assertive":"Turbulent")+" variant · estimated from your Big Five profile";
+  $("letters").innerHTML=m.map(x=>`<div class="lt"><strong>${x[0]}</strong><span>${x[1]} · ${Math.abs(x[3]-50)*2}% clarity</span><span>from ${x[2]} ${x[3]}%</span></div>`).join("");
+  txt=`Big Five (IPIP-50)\n`+Object.keys(T).map(k=>`${T[k]}: ${p[k]}% (${bn[lv(p[k])]})`).join("\n")+`\nEstimated type: ${type}-${id}`;
+}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy blocked"}setTimeout(()=>$("copy").textContent="Copy results",1800)});
+}
+</script>
+</body>
+</html>
