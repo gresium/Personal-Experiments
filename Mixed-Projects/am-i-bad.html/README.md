@@ -45,3 +45,11 @@ If you want to expand it: add more questions, save results (localStorage), or ex
 
 *** Developed by Gresa Hisa (@gresium)
 *** GitHub: https://github.com/gresium
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

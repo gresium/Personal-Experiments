@@ -45,3 +45,11 @@ Easy upgrades: save answers/results (localStorage), export result summary, add p
 
 *** Developed by Gresa Hisa (@gresium)
 *** GitHub: https://github.com/gresium
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -32,3 +32,11 @@ half-finished ideas
 “temporary” files that have lived here for months
 code written at 2AM with confidence and zero planning
 Proceed accordingly.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

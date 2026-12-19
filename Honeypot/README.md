@@ -180,3 +180,11 @@ From the original fake-SSH script to this:
 - Run it only on systems you own or are authorised to test. Recording connections may be regulated where you are; check first.
 - Captured credentials are evidence, not a store to reuse.
 - This is a **low-interaction** honeypot: it records attempts and token hits, it does not give attackers a real shell. For a fake shell to watch post-login behaviour, see [Cowrie](https://github.com/cowrie/cowrie) or [OpenCanary](https://github.com/thinkst/opencanary); the hosted [Canarytokens](https://canarytokens.org) project is the same honeytoken idea as a service. Map what you capture to MITRE ATT&CK, e.g. T1110 (Brute Force), T1021 (Remote Services), T1552 (Unsecured Credentials).
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -18,7 +18,8 @@ This is a work in progress. Things get added, changed, renamed or abandoned with
 
 ---
 
-<p align="center">
-  Author<br>
-  <b>Gresa Hisa</b>
-</p>
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

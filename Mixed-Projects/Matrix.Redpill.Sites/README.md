@@ -108,3 +108,11 @@ Hold new beliefs to the same standard you held old ones. The trap after "waking 
 ---
 
 > *"They plan decades ahead. You can start tomorrow morning. That is enough."*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

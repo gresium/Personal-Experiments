@@ -38,3 +38,11 @@ If you want to add storage later (localStorage), it’s a straightforward upgrad
 
 *** Developed by Gresa Hisa (@gresium)
 *** GitHub: https://github.com/gresium
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

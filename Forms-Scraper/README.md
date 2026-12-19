@@ -57,3 +57,11 @@ The first run opens a browser window. Sign in to Microsoft yourself. The login i
 | Timeout at "Responses" or "Open in Excel" | Wrong link (fill-in page) or you are not the owner of the form |
 | Login window never finishes | Sign in within 3 minutes, then run the script again |
 | `pip install install ...` error | Typo: write `python -m pip install --upgrade pip` |
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>
