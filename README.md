@@ -20,6 +20,6 @@ This is a work in progress. Things get added, changed, renamed or abandoned with
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

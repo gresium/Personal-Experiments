@@ -50,6 +50,6 @@ If you want to expand it: add more questions, save results (localStorage), or ex
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

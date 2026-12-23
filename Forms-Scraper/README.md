@@ -62,6 +62,6 @@ The first run opens a browser window. Sign in to Microsoft yourself. The login i
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

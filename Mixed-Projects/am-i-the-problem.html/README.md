@@ -48,6 +48,6 @@ If you want to add storage later (localStorage), it’s a straightforward upgrad
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

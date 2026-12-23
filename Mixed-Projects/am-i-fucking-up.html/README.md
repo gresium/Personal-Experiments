@@ -50,6 +50,6 @@ Easy upgrades: save answers/results (localStorage), export result summary, add p
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -113,6 +113,6 @@ Hold new beliefs to the same standard you held old ones. The trap after "waking 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

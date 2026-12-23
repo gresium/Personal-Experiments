@@ -101,6 +101,6 @@ GitHub: https://github.com/gresium
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>
